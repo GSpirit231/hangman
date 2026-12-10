@@ -52,6 +52,10 @@ input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .go-button, .new-round-button { align-self: end; padding: 10px 18px; color: #173126; border: 0; border-radius: 7px; background: var(--accent); font: 800 .95rem Nunito, sans-serif; cursor: pointer; }
 .go-button:hover, .new-round-button:hover { background: #ffd78d; }
 .category-label { margin: 21px 0 0; text-align: center; color: var(--accent); font: 700 1.15rem Kalam, cursive; }
+.scoreboard { display: flex; justify-content: center; gap: 12px; margin: 14px auto 4px; }
+.score-card { display: grid; grid-template-columns: auto auto; align-items: center; gap: 8px; min-width: 135px; padding: 8px 13px; border: 1px solid #dce7ce55; border-radius: 8px; background: #0e2b23a8; }
+.score-label { color: var(--muted-chalk); font-size: .8rem; font-weight: 800; }
+.score-value { min-width: 1.4em; color: var(--accent); text-align: right; font: 700 1.25rem Kalam, cursive; }
 .play-area { display: grid; grid-template-columns: minmax(190px, .8fr) minmax(300px, 1.4fr); gap: 30px; align-items: center; margin-top: 8px; }
 .drawing-wrap { text-align: center; }
 .hangman { width: min(100%, 220px); overflow: visible; }
@@ -78,6 +82,9 @@ footer span { color: var(--accent); }
   .game-shell { width: min(100% - 20px, 500px); padding-top: 22px; }
   .board { border-width: 8px; padding: 20px 14px 25px; }
   .play-area { grid-template-columns: 1fr; gap: 14px; }
+  .scoreboard { gap: 8px; }
+  .score-card { min-width: 0; gap: 6px; padding: 8px 10px; }
+  .score-label { font-size: .72rem; }
   .hangman { width: 150px; }
   .status { margin-bottom: 18px; }
   .word { margin-bottom: 22px; }

@@ -11,6 +11,8 @@
   const categoryControl = categorySelect.closest(".control");
   const difficultyControl = difficultySelect.closest(".control");
   const categoryLabel = document.querySelector("#category-label");
+  const soloScoreElement = document.querySelector("#solo-score");
+  const twoPlayerScoreElement = document.querySelector("#two-player-score");
   const wordElement = document.querySelector("#word");
   const lettersElement = document.querySelector("#letters");
   const mistakesElement = document.querySelector("#mistakes");
@@ -26,6 +28,32 @@
   let mistakes = 0;
   let finished = false;
   let active = false;
+  let scores = loadScores();
+
+  function loadScores() {
+    try {
+      const savedScores = JSON.parse(localStorage.getItem("hangman-scores"));
+      return {
+        solo: Number.isSafeInteger(savedScores?.solo) && savedScores.solo >= 0 ? savedScores.solo : 0,
+        twoPlayer: Number.isSafeInteger(savedScores?.twoPlayer) && savedScores.twoPlayer >= 0 ? savedScores.twoPlayer : 0
+      };
+    } catch {
+      return { solo: 0, twoPlayer: 0 };
+    }
+  }
+
+  function saveScores() {
+    try {
+      localStorage.setItem("hangman-scores", JSON.stringify(scores));
+    } catch {
+      // Keep the current scores for this page even if browser storage is unavailable.
+    }
+  }
+
+  function renderScores() {
+    soloScoreElement.textContent = String(scores.solo);
+    twoPlayerScoreElement.textContent = String(scores.twoPlayer);
+  }
 
   const categoryNames = Object.keys(wordsByCategory);
   categorySelect.innerHTML = ["<option value=\"Random\">Random</option>", ...categoryNames.map(name => `<option value="${name}">${name}</option>`)].join("");
@@ -119,6 +147,10 @@
     }
     if ([...answer].every(character => guessed.has(character))) {
       finished = true;
+      const scoreKey = modeSelect.value === "two-player" ? "twoPlayer" : "solo";
+      scores[scoreKey] += 1;
+      saveScores();
+      renderScores();
       statusElement.textContent = "You got it!";
       roundActions.hidden = false;
     } else if (mistakes === maxMistakes) {
@@ -159,5 +191,6 @@
       if (modeSelect.value === "two-player") customWordInput.focus();
     });
   });
+  renderScores();
   prepareRound();
 })();
